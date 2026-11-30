@@ -14,9 +14,9 @@ def get_session_cookie() -> str:
     )
 
 
-def create_folder(day: int, year: int = 2025) -> Path:
+def create_folder(day: int, year: int = 2026) -> Path:
     """Create folder structure for the given day."""
-    day_path = Path(f"day{day}")
+    day_path = Path(__file__).parent / f"day{day}"
     day_path.mkdir(exist_ok=True)
 
     template_path = Path(__file__).parent / "template.py"
@@ -32,9 +32,9 @@ def create_folder(day: int, year: int = 2025) -> Path:
     return day_path
 
 
-def download_input(day: int, year: int = 2025) -> None:
+def download_input(day: int, year: int = 2026) -> None:
     """Download input file for the given day."""
-    day_path = Path(f"day{day}")
+    day_path = Path(__file__).parent / f"day{day}"
     input_path = day_path / "input.txt"
 
     if input_path.exists():
@@ -62,20 +62,20 @@ def download_input(day: int, year: int = 2025) -> None:
         print(f"✗ Failed to download input: {e}")
 
 
-def main(day: int | None = None, year: int = 2025) -> None:
+def main(day: int | None = None, year: int = 2026) -> None:
     """Setup folder and download input for Advent of Code."""
     if day is None:
         today = date.today()
-        if today.month == 12 and 1 <= today.day <= 25:
+        if today.month == 12 and 1 <= today.day <= 12:
             day = today.day
         else:
-            print("Not December 1-25, please specify a day: python setup.py <day>")
+            print("Not December 1-12, please specify a day: python setup.py <day>")
             return
 
     print(f"\n🎄 Setting up Advent of Code {year} - Day {day}")
     create_folder(day, year)
     download_input(day, year)
-    print(f"\n✅ Setup complete! Run: cd day{day} && python main.py\n")
+    print(f"\n✅ Setup complete! Run: python {Path(__file__).parent / f'day{day}' / 'main.py'}\n")
 
 
 if __name__ == "__main__":

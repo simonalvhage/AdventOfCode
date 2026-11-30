@@ -1,5 +1,8 @@
 import sys
-sys.path.append("../../..")
+from pathlib import Path
+
+HERE = Path(__file__).parent
+sys.path.append(str(HERE.parent))
 from aoc_helper import InputReader
 
 
@@ -16,7 +19,7 @@ def part2(data) -> int | None:
 
 
 if __name__ == "__main__":
-    reader = InputReader("input.txt")
+    reader = InputReader(HERE / "input.txt")
     # data = reader.lines()              # List of strings (default)
     # data = reader.integers()           # List of integers
     # data = reader.int_grid()           # 2D grid of single-digit ints

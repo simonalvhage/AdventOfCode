@@ -12,7 +12,7 @@ class InputReader:
     def raw(self) -> str:
         """Get raw file content (cached)."""
         if self._raw_content is None:
-            self._raw_content = self.file_path.read_text()
+            self._raw_content = self.file_path.read_text().replace("\r\n", "\n")
         return self._raw_content
 
     def lines(self, strip: bool = True) -> list[str]:
@@ -32,9 +32,9 @@ class InputReader:
         """Parse as grid of characters."""
         return [list(line) for line in self.lines()]
 
-    def blocks(self, separator: str = "") -> list[list[str]]:
+    def blocks(self) -> list[list[str]]:
         """Split input into blocks separated by blank lines."""
-        return [block.split("\n") for block in self.raw.strip().split(f"\n{separator}\n")]
+        return [block.splitlines() for block in self.raw.strip().split("\n\n")]
 
     def comma_separated_ints(self) -> list[int]:
         """Parse comma-separated integers."""
