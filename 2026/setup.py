@@ -10,7 +10,7 @@ def get_session_cookie() -> str:
     """Get session cookie from environment variable or return default."""
     return os.environ.get(
         "AOC_SESSION",
-        "53616c7465645f5f6140c49df1992c8bb2eabe46881814a443aca758a4e0dbaee8b3e453b590a6f6a2984648fbb25f60e9d65c6c3d9f9ce45702d61e40999019"
+        "53616c7465645f5f7952c6ff0eb3d6fbfc834dc0d231fa85fba10b3950cd0b3c1cbd71350eb23cf1167028b8af715b3d15c8ead4c39befcec9522b85662322af"
     )
 
 
